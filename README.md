@@ -1,6 +1,6 @@
 # Freekick: Track Your Shot
 
-An iPhone app that measures your soccer shots with nothing but the phone's camera. Set the phone down facing a goal, take your shots, and Freekick tracks each ball from boot to net — reporting its speed, its angle, and what kind of strike it was.
+A soccer shot tracker powered by your iPhone's camera. Freekick analyzes your shots to measure ball speed, trajectory, and striking technique without any additional equipment.
 
 **[davidmasi.com/freekick](https://davidmasi.com/freekick)** · [Privacy Policy](https://davidmasi.com/freekick/privacy) · [Download on the App Store](https://apps.apple.com/us/app/freekick-track-your-shot/id6740216651)
 
@@ -8,13 +8,13 @@ An iPhone app that measures your soccer shots with nothing but the phone's camer
 
 ## What it does
 
-- **Shot speed** — exit velocity in real time, in MPH or KPH.
-- **Shot type** — each strike is classified as **Power** (laces), **Finesse** (instep), or **Trivela** (outside of the foot), with the criteria it met shown on screen.
-- **Scoring** — up to 8 shots a session, scored 0–15 by technique; missed shots are capped.
-- **Session summary** — every shot's trajectory drawn over the goal, plus averages and a total score. Double-tap to end a session early.
-- **Recordings** — sessions are saved on-device and can be replayed and re-analyzed later.
-- **Video upload** — analyze footage you've already filmed instead of shooting live.
-- **Extra Stats** (optional) — shot angle, time to goal, and estimated distance to goal.
+- **Shot speed**: Exit velocity in real time, in MPH or KPH.
+- **Shot type**: Each strike is classified as **Power** (laces), **Finesse** (instep), or **Trivela** (outside of the foot), with the criteria it met shown on screen.
+- **Scoring**: Up to 8 shots a session, scored 0–15 by technique; missed shots are capped.
+- **Session summary**: Every shot's trajectory drawn over the goal, plus averages and a total score. Double-tap to end a session early.
+- **Recordings**: Sessions are saved on-device and can be replayed and re-analyzed later.
+- **Video upload**: Analyze footage you've already filmed instead of shooting live.
+- **Extra Stats**: Shot angle, time to goal, and estimated distance to goal.
 
 Everything runs on-device. No account, no server, no video leaves the phone.
 
@@ -52,4 +52,4 @@ Freekick started from Apple's [Action & Vision](https://developer.apple.com/docu
 
 ## Contact
 
-Feedback and goal-detection issues: **freekickapp@icloud.com**
+Feedback and goal-detection issues: **freekick@davidmasi.com**
