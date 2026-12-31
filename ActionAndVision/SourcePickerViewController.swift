@@ -89,16 +89,15 @@ class SourcePickerViewController: UIViewController {
         titleLabel.font = UIFont(name: "Inter-ExtraBold", size: 28) ?? UIFont.systemFont(ofSize: 28, weight: .heavy)
         titleLabel.textColor = .white
         titleLabel.textAlignment = .center
-        view.addSubview(titleLabel)
 
         let subtitleLabel = UILabel()
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
         subtitleLabel.text = "Record a new session or analyze footage you already have."
-        subtitleLabel.font = UIFont.systemFont(ofSize: 15, weight: .regular)
-        subtitleLabel.textColor = UIColor.white.withAlphaComponent(0.75)
+        // Match the Home screen subtitle: 16pt system regular, 85% white.
+        subtitleLabel.font = UIFont.systemFont(ofSize: 16, weight: .regular)
+        subtitleLabel.textColor = UIColor.white.withAlphaComponent(0.85)
         subtitleLabel.textAlignment = .center
         subtitleLabel.numberOfLines = 0
-        view.addSubview(subtitleLabel)
 
         let liveTile = SourceTile(systemImage: "video", title: "Live Camera")
         liveTile.actionHandler = { [weak self] in self?.liveCameraSelected() }
@@ -111,24 +110,33 @@ class SourcePickerViewController: UIViewController {
         tilesStack.axis = .vertical
         tilesStack.spacing = 16
         tilesStack.distribution = .fillEqually
+
+        // The tiles are what the user acts on, so they own the screen's center; the title and
+        // subtitle sit above them as a header rather than being included in the centered group.
+        let header = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
+        header.translatesAutoresizingMaskIntoConstraints = false
+        header.axis = .vertical
+        header.alignment = .fill
+        header.spacing = 8
+        view.addSubview(header)
         view.addSubview(tilesStack)
 
+        let safe = view.safeAreaLayoutGuide
+        let centeredTiles = tilesStack.centerYAnchor.constraint(equalTo: safe.centerYAnchor)
+        // Only gives way if a very short screen would push the header under the nav bar.
+        centeredTiles.priority = .defaultHigh
         NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
-            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-
-            subtitleLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8),
-            subtitleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 32),
-            subtitleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -32),
-
-            // Two tiles stacked vertically, centered. Fixed tile height keeps the icons/labels
-            // at a consistent size whatever the screen height; fillEqually distribution means
-            // the stack sizes from the tile height, not the ambient layout.
-            tilesStack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor, constant: 20),
+            centeredTiles,
             tilesStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 36),
             tilesStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -36),
-            liveTile.heightAnchor.constraint(equalToConstant: 130)
+            // Fixed tile height keeps icons/labels consistent across screen sizes.
+            liveTile.heightAnchor.constraint(equalToConstant: 130),
+
+            header.bottomAnchor.constraint(equalTo: tilesStack.topAnchor, constant: -32),
+            header.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 36),
+            header.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -36),
+            header.topAnchor.constraint(greaterThanOrEqualTo: safe.topAnchor, constant: 12),
+            tilesStack.bottomAnchor.constraint(lessThanOrEqualTo: safe.bottomAnchor, constant: -12)
         ])
     }
 
