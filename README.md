@@ -2,7 +2,7 @@
 
 An iPhone app that measures your soccer shots with nothing but the phone's camera. Set the phone down facing a goal, take your shots, and Freekick tracks each ball from boot to net — reporting its speed, its angle, and what kind of strike it was.
 
-**[davidmasi.com/freekick](https://davidmasi.com/freekick)** · [Privacy Policy](https://davidmasi.com/freekick/privacy) · Available on the App Store for iPhone
+**[davidmasi.com/freekick](https://davidmasi.com/freekick)** · [Privacy Policy](https://davidmasi.com/freekick/privacy) · [Download on the App Store](https://apps.apple.com/us/app/freekick-track-your-shot/id6740216651)
 
 ---
 
