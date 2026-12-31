@@ -76,6 +76,14 @@ class GameManager {
     var playerStats = PlayerStats()
     var lastKickMetrics = KickMetrics()
     var pointToMeterMultiplier = Double.nan
+    /// Horizontal field of view of the live capture format, read from the AVCaptureDevice when the
+    /// session is configured. nil for uploaded/replayed videos (no device to ask), in which case the
+    /// distance estimate falls back to GameConstants.assumedHorizontalFOVDegrees.
+    var cameraHorizontalFOVDegrees: Double?
+    /// Width, in view points, of the on-screen video content rect. The preview is aspect-fit, so on
+    /// wide iPhones the 16:9 frame is pillarboxed and narrower than the view; focal-length math has
+    /// to use this width, not view.bounds.width. 0 until the goal is detected.
+    var videoContentWidth: CGFloat = 0
     var previewImage = UIImage()
     var hasSavedToRecordings = false
     
@@ -112,6 +120,8 @@ class GameManager {
         playerStats = PlayerStats()
         lastKickMetrics = KickMetrics()
         pointToMeterMultiplier = .nan
+        cameraHorizontalFOVDegrees = nil
+        videoContentWidth = 0
         hasSavedToRecordings = false
         // Remove all observers and enter inactive state.
         let notificationCenter = NotificationCenter.default

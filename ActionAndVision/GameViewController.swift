@@ -514,17 +514,21 @@ class GameViewController: UIViewController, AVCaptureVideoDataOutputSampleBuffer
     }
 
     /// Estimate player→goal distance in meters using similar triangles from the observed goal
-    /// pixel width, an assumed camera FOV, and the depth-correction ratio derived from the
+    /// pixel width, the camera's horizontal FOV (read from the capture device for live sessions,
+    /// assumed for uploaded videos), and the depth-correction ratio derived from the
     /// player's apparent height. Returns nil when any input is missing or the result falls
     /// outside a plausible band (5–40 m) — callers should fall back to the setup default.
     private func computeDistanceToGoalMeters() -> Double? {
         let goalWidthPoints = gameManager.goalRegion.width
         guard goalWidthPoints > 0 else { return nil }
-        let viewWidth = view.bounds.width
-        guard viewWidth > 0 else { return nil }
+        // Focal length has to be expressed in the same units as the goal width: points across the
+        // displayed video frame. The FOV spans that frame, not the (wider, pillarboxed) view.
+        let contentWidth = gameManager.videoContentWidth > 0 ? gameManager.videoContentWidth : view.bounds.width
+        guard contentWidth > 0 else { return nil }
 
-        let fovRad = GameConstants.assumedHorizontalFOVDegrees * .pi / 180
-        let focalLengthPx = (viewWidth / 2) / tan(fovRad / 2)
+        let fovDegrees = gameManager.cameraHorizontalFOVDegrees ?? GameConstants.assumedHorizontalFOVDegrees
+        let fovRad = fovDegrees * .pi / 180
+        let focalLengthPx = (Double(contentWidth) / 2) / tan(fovRad / 2)
         // Camera → goal distance via similar triangles: f * realGoalWidth / observedGoalWidth.
         let dGoal = focalLengthPx * GameConstants.goalLength / Double(goalWidthPoints)
 

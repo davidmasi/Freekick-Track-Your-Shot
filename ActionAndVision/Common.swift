@@ -450,10 +450,10 @@ struct GameConstants {
     // the physical signature of an instep shot. Straight-line laces drives don't decay this
     // hard by end of flight. 0.6 means "ball lost at least 40% of its exit speed by end."
     static let instepBallDipsRatio: Double = 0.6
-    // Horizontal field-of-view assumed for the phone's rear wide-angle camera. Modern iPhones sit
-    // in the 60–68° range at 1x — 65° is close enough to give player→goal distance within a
-    // couple of yards. If we later plumb AVCaptureDevice.activeFormat.videoFieldOfView through
-    // to GameManager, use the real value and drop this constant.
+    // Fallback horizontal field of view for the distance estimate, used only when there's no
+    // capture device to read it from (uploaded or replayed videos). Live sessions use
+    // AVCaptureDevice.activeFormat.videoFieldOfView via GameManager.cameraHorizontalFOVDegrees.
+    // Modern iPhone rear wide cameras sit around 60–68° at 1x.
     static let assumedHorizontalFOVDegrees: Double = 65
 }
 

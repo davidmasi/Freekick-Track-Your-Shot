@@ -141,6 +141,14 @@ class CameraViewController: UIViewController {
         captureConnection?.isEnabled = true
         session.commitConfiguration()
         cameraFeedSession = session
+
+        // The preset has picked the device's active format by now; record its real horizontal FOV
+        // (degrees, measured along the sensor's long axis, which is horizontal in our landscape
+        // orientation) for the distance estimate. Note: this is the format's FOV before video
+        // stabilization, which crops the frame slightly, so distance can still read a few
+        // percent long.
+        let fov = Double(videoDevice.activeFormat.videoFieldOfView)
+        gameManager.cameraHorizontalFOVDegrees = fov > 0 ? fov : nil
         
         // Get the interface orientaion from window scene to set proper video orientation on capture connection.
         let videoOrientation: AVCaptureVideoOrientation
@@ -232,6 +240,8 @@ class CameraViewController: UIViewController {
     }
     
     func startReadingAsset(_ asset: AVAsset) {
+        // No capture device for a file, so there's no FOV to read; use the assumed fallback.
+        gameManager.cameraHorizontalFOVDegrees = nil
         videoRenderView = VideoRenderView(frame: view.bounds)
         setupVideoOutputView(videoRenderView)
         // Setup display link

@@ -375,6 +375,9 @@ extension SetupViewController: CameraViewControllerOutputDelegate {
 
             DispatchQueue.main.async {
                 self.gameManager.goalRegion = self.goalBoundingBox.frame
+                // On-screen width of the whole video frame (aspect-fit, so possibly pillarboxed).
+                // The distance estimate's focal length is relative to this, not the view width.
+                self.gameManager.videoContentWidth = controller.viewRectForVisionRect(CGRect(x: 0, y: 0, width: 1, height: 1)).width
                 // Convert pixels to meters using the ML-detected goal width (stable frame to frame,
                 // unlike the contour bounding box). 7.32m is the regulation distance between posts.
                 self.gameManager.pointToMeterMultiplier = GameConstants.goalLength / Double(self.goalBoundingBox.frame.width)
