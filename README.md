@@ -25,7 +25,7 @@ The core problem is getting real-world measurements out of a single, uncalibrate
 1. **Find the goal.** A custom Core ML object detector locates the goal during setup, and its width in pixels sets a pixel-to-metre scale.
 2. **Track the ball.** Vision's trajectory detection (`VNDetectTrajectoriesRequest`) follows the ball through the frame.
 3. **Correct for depth.** The ball is struck closer to the camera than the goal, so the scale is adjusted using the player's apparent height relative to the goal (`VNDetectHumanBodyPoseRequest`). The tracked path in pixels becomes a speed.
-4. **Classify the strike.** Body-pose data around the moment of contact feeds a Create ML action classifier, combined with rules on exit speed, ball dip, and body position, to decide Power, Finesse, or Trivela.
+4. **Classify the strike.** Body-pose data around the moment of contact feeds a Create ML action classifier, combined with rules on exit speed, ball dip, and body position, to decide whether the shot was hit with *Instep* or *Laces*.
 5. **Estimate distance.** The camera's real field of view (from `AVCaptureDevice`) gives a focal length; similar triangles give camera-to-goal and player-to-goal distance.
 
 ## Tech
