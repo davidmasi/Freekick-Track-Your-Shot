@@ -9,7 +9,7 @@ A soccer shot tracker powered by your iPhone's camera. Freekick analyzes your sh
 ## What it does
 
 - **Shot speed**: Exit velocity in real time, in MPH or KPH.
-- **Shot type**: Each strike is classified as **Power** (laces), **Finesse** (instep), or **Trivela** (outside of the foot), with the criteria it met shown on screen.
+- **Shot type**: Each strike is classified as **Laces** (power) or **Instep** (finesse), with the criteria it met shown on screen.
 - **Scoring**: Up to 8 shots a session, scored 0–15 by technique; missed shots are capped.
 - **Session summary**: Every shot's trajectory drawn over the goal, plus averages and a total score. Double-tap to end a session early.
 - **Recordings**: Sessions are saved on-device and can be replayed and re-analyzed later.
